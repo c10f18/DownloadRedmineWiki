@@ -6,7 +6,7 @@ Redmine에서 프로젝트의 Wiki 페이지들을 일괄 다운로드하는 GUI
 
 실행 파일을 바로 다운로드하여 사용할 수 있습니다:
 
-**[RedmineWikiDownloader.exe 다운로드](./dist/RedmineWikiDownloader.exe)**
+**[RedmineWikiDownloader.exe 다운로드](https://github.com/c10f18/DownloadRedmineWiki/releases/latest/download/RedmineWikiDownloader.exe)**
 
 > ⚠️ Windows Defender에서 경고가 나타날 수 있습니다. 이는 서명되지 않은 실행 파일이기 때문이며, "추가 정보" → "실행"을 클릭하여 실행할 수 있습니다.
 
