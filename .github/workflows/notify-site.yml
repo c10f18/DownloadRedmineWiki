@@ -1,0 +1,22 @@
+# 릴리즈가 바뀌면 소개 사이트와 허브를 다시 빌드한다.
+# 프로젝트 저장소의 .github/workflows/notify-site.yml 로 복사해서 사용.
+name: notify-site
+
+on:
+  release:
+    types: [published, edited, deleted]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  deploy-hooks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages builds
+        env:
+          SITE_DEPLOY_HOOK: ${{ secrets.SITE_DEPLOY_HOOK }}
+          HUB_DEPLOY_HOOK: ${{ secrets.HUB_DEPLOY_HOOK }}
+        run: |
+          curl --fail --silent --show-error -X POST "$SITE_DEPLOY_HOOK"
+          curl --fail --silent --show-error -X POST "$HUB_DEPLOY_HOOK"
